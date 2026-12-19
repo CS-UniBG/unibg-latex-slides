@@ -1,0 +1,138 @@
+% demo.tex -- example deck for the UniBG Beamer theme.
+% Build with:  pdflatex demo && pdflatex demo   (two runs: title page and
+% slide total are positioned/known from the second run on; latexmk -pdf demo
+% does this for you).
+\documentclass[aspectratio=169]{beamer}   % aspectratio=169 for widescreen, 43 for standard screens
+\usetheme{UniBG}                          % options: logo=, font=, lang=, sectionpages=
+
+\usepackage[english]{babel}
+\usepackage{booktabs}
+
+\title{A Sample Talk Title}
+\author{Jane Doe}
+\email{jane.doe@unibg.it}
+\date{19 December 2026}
+\institute{University of Bergamo}
+\department{Management, Information and Production Engineering}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title
+\maketitle
+
+% ------------------------------------------------------------------ section
+\section{Introduction}
+
+\begin{frame}{First slide}
+  \begin{itemize}
+    \item Item one with \textbf{bold}
+    \item Item two
+      \begin{itemize}
+        \item nested item
+      \end{itemize}
+  \end{itemize}
+  Some text with a \weblink{https://www.unibg.it}{link} and
+  \coloredtext{unibgorange}{orange text}.
+\end{frame}
+
+\begin{frame}{Second slide}
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+  tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem.
+  Ut enim aeque doleamus animo, cum corpore dolemus, fieri tamen permagna
+  accessio potest, si aliquod aeternum et infinitum impendere.
+\end{frame}
+
+% ------------------------------------------------------------------ more types
+\section{Slide types}
+
+\begin{frame}{Lists}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      Itemize
+      \begin{itemize}
+        \item First level
+          \begin{itemize}
+            \item Second level
+              \begin{itemize}
+                \item Third level
+              \end{itemize}
+          \end{itemize}
+        \item Back to the first level
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      Enumerate
+      \begin{enumerate}
+        \item First step
+        \item Second step
+          \begin{enumerate}
+            \item a sub-step
+          \end{enumerate}
+        \item Third step
+      \end{enumerate}
+      Description
+      \begin{description}
+        \item[Typst] the source template
+        \item[Beamer] this theme
+      \end{description}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Blocks}{Frame subtitles are supported too}
+  \begin{block}{Block}
+    A standard block for definitions or key points.
+  \end{block}
+  \begin{alertblock}{Alert block}
+    Use \alert{alerts} sparingly.
+  \end{alertblock}
+  \begin{exampleblock}{Example block}
+    An example, in the light blue of the palette.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Math, tables and figures}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      Euler's identity:
+      \[ e^{i\pi} + 1 = 0 \]
+      \begin{tabular}{lrr}
+        \toprule
+        Model & Acc. & Time \\
+        \midrule
+        A & 91.2 & 1.3s \\
+        B & \textbf{93.4} & 2.1s \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \fill[unibglightgray] (0,0) rectangle (5,4);
+        \draw[unibgblue, very thick] (0.4,0.4) -- (1.5,2.2) -- (2.6,1.4) -- (4.6,3.6);
+        \fill[unibgorange] (4.6,3.6) circle (3pt);
+      \end{tikzpicture}
+      \par\small A TikZ figure in the theme colours.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Overlays and colours}
+  \begin{itemize}
+    \item<1-> Content appears step by step\ldots
+    \item<2-> \ldots with the usual beamer overlays.
+    \item<3-> Colours: \coloredtext{unibgblue}{unibgblue},
+      \coloredtext{unibglightblue}{unibglightblue},
+      \coloredtext{unibgorange}{unibgorange},
+      \coloredtext{unibgdarkblue}{unibgdarkblue}.
+    \item<3-> Contact: \mail{jane.doe@unibg.it}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[c]
+  \centering
+  {\huge\bfseries\color{unibgblue} Thank you!}\par\bigskip
+  Questions? \mail{jane.doe@unibg.it}
+\end{frame}
+
+\end{document}

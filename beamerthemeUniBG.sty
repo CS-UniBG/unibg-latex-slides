@@ -1,0 +1,74 @@
+% beamerthemeUniBG.sty -- Beamer theme for the University of Bergamo (UniBG)
+%
+% Converted from the UniBG Typst/Touying template (digip.typ).
+%
+% Usage:   \documentclass[aspectratio=43]{beamer}   % or aspectratio=169
+%          \usetheme[<options>]{UniBG}
+%
+% Options:
+%   font=inter|roboto|opensans|sourcesans|fira|helvet|none   (default inter)
+%   lang=en|it            labels on the title page            (default en)
+%   sectionpages=true|false  automatic section slides         (default true)
+%   logo=<name>           department logo set                 (default digip)
+%                         title slide: <logodir><name>       (white version)
+%                         footer:      <logodir><name>-blue  (coloured version)
+%   logodir=<path/>       folder with the logo PDFs           (default logos/)
+%
+% Page size: like the Typst template, slides are 28cm wide (28 x 21cm for
+% 4:3, 28 x 15.75cm for 16:9; other beamer aspect ratios keep 28cm width),
+% so every size and position of the Typst source is used unchanged.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeUniBG}[2026/12/19 v1.0 UniBG Beamer theme]
+
+\def\unibg@font{inter}
+\def\unibg@lang{en}
+\def\unibg@sectionpages{true}
+\def\unibg@logodir{logos/}
+\def\unibg@logo{digip}
+\DeclareOptionBeamer{logo}{\def\unibg@logo{#1}}
+\DeclareOptionBeamer{font}{\def\unibg@font{#1}}
+\DeclareOptionBeamer{lang}{\def\unibg@lang{#1}}
+\DeclareOptionBeamer{sectionpages}[true]{\def\unibg@sectionpages{#1}}
+\DeclareOptionBeamer{logodir}{\def\unibg@logodir{#1}}
+\ProcessOptionsBeamer
+
+\mode<presentation>
+
+% ---------------------------------------------------------------- page size
+% Typst "presentation-4-3" is 28 x 21cm, "presentation-16-9" 28 x 15.75cm.
+\newdimen\unibg@paperheight
+\ifnum\insertaspectratio=43
+  \unibg@paperheight=21cm
+\else\ifnum\insertaspectratio=169
+  \unibg@paperheight=15.75cm
+\else
+  \pgfmathsetlength\unibg@paperheight{28cm*\beamer@paperheight/\beamer@paperwidth}
+\fi\fi
+\setlength\beamer@paperwidth{28cm}
+\setlength\beamer@paperheight{\unibg@paperheight}
+\geometry{papersize={28cm,\unibg@paperheight},
+  hmargin=1cm, vmargin=0cm, head=0.5cm, headsep=0pt, foot=0.5cm}
+
+% Typst content is top-aligned: make [t] the default frame alignment
+% (individual frames can still use [c]).
+\beamer@centeredfalse
+
+% ---------------------------------------------------------------- labels
+\def\unibg@tmp{it}
+\ifx\unibg@lang\unibg@tmp
+  \def\institutionname{Istituzione}
+  \def\departmentname{Dipartimento}
+\else
+  \def\institutionname{Institution}
+  \def\departmentname{Department}
+\fi
+
+% ---------------------------------------------------------------- parts
+\usecolortheme{UniBG}
+\usefonttheme{UniBG}
+\useoutertheme{UniBG}
+\edef\unibg@tmp{\noexpand\useinnertheme[sectionpages=\unibg@sectionpages]{UniBG}}
+\unibg@tmp
+
+\mode<all>
+\endinput

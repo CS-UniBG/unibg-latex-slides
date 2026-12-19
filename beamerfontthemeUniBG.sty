@@ -1,0 +1,77 @@
+% beamerfontthemeUniBG.sty -- fonts of the UniBG Beamer theme
+%
+% The Typst template uses Rubik, which has no pdfLaTeX package. The closest
+% packaged sans-serif is Inter (similar proportions, x-height and weight), so
+% it is the default. Alternatives: font=roboto|opensans|sourcesans|fira|
+% helvet|none ("none" leaves the font alone, e.g. for XeLaTeX/LuaLaTeX with
+% fontspec and the real Rubik: \usetheme[font=none]{UniBG} \setsansfont{Rubik}).
+%
+% Sizes follow the Typst template on its 28cm-wide page: body 16pt, frame
+% title 27pt, title 35pt, ... Line pitch is 1.35em, as in the Typst output.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerfontthemeUniBG}[2026/12/19 v1.0 UniBG font theme]
+
+\providecommand\unibg@font{inter}
+\DeclareOptionBeamer{font}{\def\unibg@font{#1}}
+\ProcessOptionsBeamer
+
+\mode<presentation>
+
+% ---------------------------------------------------------------- typeface
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{lmodern}% scalable math/fallback fonts at any size
+\fi
+\def\unibg@tmp{inter}\ifx\unibg@font\unibg@tmp
+  \RequirePackage[sfdefault]{inter}\fi
+\def\unibg@tmp{roboto}\ifx\unibg@font\unibg@tmp
+  \RequirePackage[sfdefault]{roboto}\fi
+\def\unibg@tmp{opensans}\ifx\unibg@font\unibg@tmp
+  \RequirePackage[defaultsans]{opensans}\fi
+\def\unibg@tmp{sourcesans}\ifx\unibg@font\unibg@tmp
+  \RequirePackage[sfdefault]{sourcesanspro}\fi
+\def\unibg@tmp{fira}\ifx\unibg@font\unibg@tmp
+  \RequirePackage[sfdefault]{FiraSans}\fi
+\def\unibg@tmp{helvet}\ifx\unibg@font\unibg@tmp
+  \RequirePackage[scaled=0.92]{helvet}\fi
+
+% ---------------------------------------------------------------- sizes
+% Typst: leading 0.65em between lines, i.e. a baseline pitch of ~1.35em.
+\def\unibg@size#1{\fontsize{#1}{\fpeval{round(1.35*#1,2)}}\selectfont}
+\renewcommand\tiny        {\unibg@size{8}}
+\renewcommand\scriptsize  {\unibg@size{10}}
+\renewcommand\footnotesize{\unibg@size{12}}
+\renewcommand\small       {\unibg@size{14}}
+\renewcommand\normalsize  {\unibg@size{16}}
+\renewcommand\large       {\unibg@size{18}}
+\renewcommand\Large       {\unibg@size{22}}
+\renewcommand\LARGE       {\unibg@size{27}}
+\renewcommand\huge        {\unibg@size{35}}
+\renewcommand\Huge        {\unibg@size{42}}
+\normalsize
+
+% ---------------------------------------------------------------- beamer fonts
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\LARGE, series=\bfseries}       % 27pt bold
+\setbeamerfont{framesubtitle}{size=\large, series=\mdseries}    % 18pt
+\setbeamerfont{title}{size=\huge, series=\bfseries}             % 35pt bold
+\setbeamerfont{subtitle}{size=\Large, series=\mdseries}         % 22pt
+\setbeamerfont{author}{size=\Large}                             % 22pt
+\setbeamerfont{email}{size=\large}                              % 18pt
+\setbeamerfont{date}{size=\normalsize}                          % 16pt
+\setbeamerfont{title page label}{size=\footnotesize}            % 12pt
+\setbeamerfont{institute}{size=\fontsize{10}{13.5}\selectfont}  % 10pt
+\setbeamerfont{department}{size=\fontsize{10}{13.5}\selectfont} % 10pt
+\setbeamerfont{section title}{size=\huge, series=\bfseries}     % 35pt bold
+\setbeamerfont{page number in head/foot}{size=\footnotesize}    % 12pt
+\setbeamerfont{footline}{size=\footnotesize}
+\setbeamerfont{block title}{size=\normalsize, series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\normalsize}
+\setbeamerfont{caption}{size=\small}
+\setbeamerfont{footnote}{size=\footnotesize}
+
+\mode<all>
+\endinput

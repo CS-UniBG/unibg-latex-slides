@@ -1,0 +1,103 @@
+% beamerouterthemeUniBG.sty -- header, footer and frame title of the UniBG theme
+%
+% Geometry (all from the Typst template, 28cm-wide page):
+%   margins     2cm left/right, 1.5cm top
+%   frame title 27pt bold, cap height starting at the top margin
+%   footer      grey band, 1.5cm high, department logo 6.5cm wide at the
+%               left, "n/N" slide counter 1cm from the right edge
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemeUniBG}[2026/12/19 v1.0 UniBG outer theme]
+
+\mode<presentation>
+
+\RequirePackage{tikz}
+
+% ---------------------------------------------------------------- logos
+% Department logo set, chosen with the logo=<name> theme option or
+% \departmentlogo{<name>}: the title slide uses <logodir><name> (white
+% version, for the blue background), the footer <logodir><name>-blue
+% (coloured version, for the grey band). \footerlogo{<file>} and
+% \titlelogo{<file>} override a single logo with any file (empty = none).
+\providecommand\unibg@logodir{logos/}
+\providecommand\unibg@logo{digip}
+\newcommand\departmentlogo[1]{\def\unibg@logo{#1}}
+\def\unibg@footerlogo{\unibg@logodir\unibg@logo-blue}
+\newcommand\footerlogo[1]{\def\unibg@footerlogo{#1}}
+
+% \unibg@includelogo{<width>}{<height>}{<file without extension>}: fits the
+% logo inside <width> x <height> keeping its proportions (the DIGIP logo
+% fills the box exactly); tries .pdf, .png, .jpg; a missing logo gives a
+% warning and is left out instead of an error.
+\def\unibg@includelogo#1#2#3{%
+  \edef\unibg@logofile{#3}%
+  \def\unibg@logo@opts{width=#1,height=#2,keepaspectratio}%
+  \IfFileExists{\unibg@logofile.pdf}{\expandafter\includegraphics\expandafter[\unibg@logo@opts]{\unibg@logofile.pdf}}{%
+  \IfFileExists{\unibg@logofile.png}{\expandafter\includegraphics\expandafter[\unibg@logo@opts]{\unibg@logofile.png}}{%
+  \IfFileExists{\unibg@logofile.jpg}{\expandafter\includegraphics\expandafter[\unibg@logo@opts]{\unibg@logofile.jpg}}{%
+    \PackageWarning{beamerthemeUniBG}{Logo `\unibg@logofile' not found
+      (.pdf/.png/.jpg); leaving it out}}}}}
+
+\newdimen\unibg@marginx   \unibg@marginx=2cm
+\newdimen\unibg@margintop \unibg@margintop=1.5cm
+\newdimen\unibg@footheight\unibg@footheight=1.5cm
+
+\setbeamersize{text margin left=\unibg@marginx, text margin right=\unibg@marginx}
+\setbeamertemplate{navigation symbols}{}
+
+% Cap height of the current font: Typst puts a text block's top edge at the
+% cap height, so we position first baselines with it.
+\def\unibg@capheight{\fontcharht\font`H}
+
+% ---------------------------------------------------------------- headline
+% An empty box standing in for Typst's 1.5cm top margin.
+\defbeamertemplate*{headline}{UniBG}{%
+  \vbox to \unibg@margintop{\vfil}}
+
+% ---------------------------------------------------------------- frame title
+\newdimen\unibg@titlegap
+\defbeamertemplate*{frametitle}{UniBG}{%
+  \nointerlineskip
+  \begingroup
+    \usebeamerfont{frametitle}%
+    \vskip\dimexpr\unibg@capheight-\ht\strutbox\relax
+    {\usebeamercolor[fg]{frametitle}\raggedright\strut\insertframetitle\par}%
+    \ifx\insertframesubtitle\@empty\else
+      \usebeamerfont{framesubtitle}%
+      \vskip\dimexpr 6pt+\unibg@capheight-\ht\strutbox-\prevdepth\relax
+      {\usebeamercolor[fg]{framesubtitle}\raggedright\strut\insertframesubtitle\par}%
+    \fi
+    \vskip-\prevdepth
+  \endgroup
+  % Typst: title block, its 1.2em spacing, then v(10pt) before the body. The
+  % 0.25em and 0.2cm are what beamer itself adds after the frame title.
+  % Measured in the body font (beamer keeps the frame-title font active here).
+  \begingroup
+    \usebeamerfont{normal text}\normalsize
+    \global\unibg@titlegap=\dimexpr 1.2em+10pt+\unibg@capheight
+        -0.25em-0.2cm-\baselineskip\relax
+  \endgroup
+  \nointerlineskip
+  \vskip\unibg@titlegap
+}
+
+% ---------------------------------------------------------------- footline
+\defbeamertemplate*{footline}{UniBG}{%
+  \begin{pgfpicture}{0pt}{0pt}{\paperwidth}{\unibg@footheight}%
+    \usebeamercolor{footline}%
+    \pgfsetfillcolor{footline.bg}%
+    \pgfpathrectangle{\pgfpointorigin}{\pgfpoint{\paperwidth}{\unibg@footheight}}%
+    \pgfusepath{fill}%
+    \ifx\unibg@footerlogo\@empty\else
+      \pgftext[left,top,at={\pgfpoint{4mm}{\dimexpr\unibg@footheight-1.4mm}}]{%
+        \unibg@includelogo{6.5cm}{1.26cm}{\unibg@footerlogo}}%
+    \fi
+    \pgftext[right,base,at={\pgfpoint{\dimexpr\paperwidth-1cm}{6.1mm}}]{%
+      \usebeamerfont{page number in head/foot}%
+      \usebeamercolor[fg]{page number in head/foot}%
+      \usebeamertemplate{page number in head/foot}}%
+  \end{pgfpicture}%
+}
+\setbeamertemplate{page number in head/foot}{\insertframenumber/\inserttotalframenumber}
+
+\mode<all>
+\endinput

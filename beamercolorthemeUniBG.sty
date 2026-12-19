@@ -1,0 +1,73 @@
+% beamercolorthemeUniBG.sty -- colours of the UniBG Beamer theme
+% Palette taken verbatim from the Typst template (digip.typ).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamercolorthemeUniBG}[2026/12/19 v1.0 UniBG colour theme]
+
+\mode<presentation>
+
+% ---------------------------------------------------------------- palette
+\definecolor{unibgblue}{HTML}{0A3964}      % main brand blue (titles, title page)
+\definecolor{unibglightblue}{HTML}{426EB0} % links, title-page labels
+\definecolor{unibgdarkblue}{HTML}{182642}  % body text
+\definecolor{unibgorange}{HTML}{D36039}    % accent (title-page bar, date)
+\definecolor{unibggray}{HTML}{DDDDDD}      % footer band
+\definecolor{unibglightgray}{HTML}{EEEEEE} % section-page background
+\definecolor{unibgteal}{HTML}{0097A7}      % e-mail links
+
+% ---------------------------------------------------------------- basics
+\setbeamercolor{normal text}{fg=unibgdarkblue, bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{structure}{fg=unibgblue}
+\setbeamercolor{alerted text}{fg=unibgorange}
+\setbeamercolor{example text}{fg=unibglightblue}
+
+% ---------------------------------------------------------------- frames
+\setbeamercolor{frametitle}{fg=unibgblue}
+\setbeamercolor{framesubtitle}{fg=unibglightblue}
+\setbeamercolor{footline}{fg=unibgdarkblue, bg=unibggray}
+\setbeamercolor{page number in head/foot}{fg=unibgdarkblue}
+
+% ---------------------------------------------------------------- title page
+\setbeamercolor{title page}{fg=white, bg=unibgblue}
+\setbeamercolor{title page bar}{fg=unibgorange}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{email}{fg=unibgteal}
+\setbeamercolor{date}{fg=unibgorange}
+\setbeamercolor{title page label}{fg=unibglightblue}
+\setbeamercolor{institute}{fg=white}
+\setbeamercolor{department}{fg=white}
+
+% ---------------------------------------------------------------- sections
+\setbeamercolor{section page}{fg=unibgblue, bg=unibglightgray}
+\setbeamercolor{section title}{fg=unibgblue}
+
+% ---------------------------------------------------------------- lists
+\setbeamercolor{itemize item}{fg=unibgdarkblue}
+\setbeamercolor{itemize subitem}{fg=unibgdarkblue}
+\setbeamercolor{itemize subsubitem}{fg=unibgdarkblue}
+\setbeamercolor{enumerate item}{fg=unibgdarkblue}
+\setbeamercolor{enumerate subitem}{fg=unibgdarkblue}
+\setbeamercolor{enumerate subsubitem}{fg=unibgdarkblue}
+\setbeamercolor{description item}{fg=unibgblue}
+
+% ---------------------------------------------------------------- blocks
+% (not part of the Typst template: chosen from the same palette)
+\setbeamercolor{block title}{fg=white, bg=unibgblue}
+\setbeamercolor{block body}{fg=unibgdarkblue, bg=unibglightgray}
+\setbeamercolor{block title alerted}{fg=white, bg=unibgorange}
+\setbeamercolor{block body alerted}{fg=unibgdarkblue, bg=unibglightgray}
+\setbeamercolor{block title example}{fg=white, bg=unibglightblue}
+\setbeamercolor{block body example}{fg=unibgdarkblue, bg=unibglightgray}
+
+% ---------------------------------------------------------------- misc
+\setbeamercolor{caption name}{fg=unibgblue}
+\setbeamercolor{footnote mark}{fg=unibgblue}
+\setbeamercolor{bibliography entry author}{fg=unibgdarkblue}
+\setbeamercolor{bibliography entry title}{fg=unibgblue}
+\setbeamercolor{bibliography entry location}{fg=unibglightblue}
+\setbeamercolor{bibliography entry note}{fg=unibglightblue}
+
+\mode<all>
+\endinput

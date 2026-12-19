@@ -1,0 +1,184 @@
+% beamerinnerthemeUniBG.sty -- title page, section pages, lists and blocks
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeUniBG}[2026/12/19 v1.0 UniBG inner theme]
+
+\newif\ifunibg@sectionpages \unibg@sectionpagestrue
+\DeclareOptionBeamer{sectionpages}[true]{\csname unibg@sectionpages#1\endcsname}
+\ProcessOptionsBeamer
+
+\mode<presentation>
+
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+
+\providecommand\unibg@logodir{logos/}
+\providecommand\unibg@capheight{\fontcharht\font`H}
+
+% ================================================================ metadata
+% Extra title-page fields of the Typst template (beyond \title, \author,
+% \date and \institute): \email{...} and \department{...}.
+\def\insertemail{}
+\def\insertdepartment{}
+\newcommand\email[1]{\def\insertemail{#1}}
+\newcommand\department[1]{\def\insertdepartment{#1}}
+
+% Labels on the title page (set by the lang= option of the main theme).
+\providecommand\institutionname{Institution}
+\providecommand\departmentname{Department}
+
+% Logo on the title page: the white version of the department logo set
+% (see the outer theme); change with \titlelogo{<file>} (empty = none).
+\providecommand\unibg@logo{digip}
+\def\unibg@titlelogo{\unibg@logodir\unibg@logo}
+\newcommand\titlelogo[1]{\def\unibg@titlelogo{#1}}
+
+% ================================================================ helpers
+% Typst helpers from the template.
+\newcommand\mail[1]{\href{mailto:#1}{\textcolor{unibgteal}{\underline{#1}}}}
+\newcommand\weblink[2]{\href{#1}{\textcolor{unibglightblue}{\underline{#2}}}}
+\newcommand\coloredtext[2]{\textcolor{#1}{#2}}
+
+% \unibg@para{<beamer font/colour>}{<gap>}{<text>}
+% One paragraph laid out the way Typst does it: <gap> is the distance from
+% the previous baseline to this paragraph's cap height (empty = first
+% paragraph of the box), lines are 1.35em apart.
+\def\unibg@para#1#2#3{%
+  {\usebeamerfont{#1}%
+   \lineskiplimit=-\maxdimen
+   \if\relax\detokenize{#2}\relax\else
+     \vskip\dimexpr #2+\unibg@capheight-\baselineskip\relax
+   \fi
+   % colour only once in horizontal mode: a colour whatsit at the top of a
+   % \vtop would move its baseline
+   \leavevmode\usebeamercolor[fg]{#1}#3\par}}
+
+% Cap height of a beamer font, stored in \unibg@cap.
+\newdimen\unibg@cap
+\def\unibg@getcap#1{%
+  \begingroup\usebeamerfont{#1}\global\unibg@cap=\unibg@capheight\endgroup}
+
+\newbox\unibg@box
+
+% ================================================================ title page
+% Positions are those of the Typst title slide (page origin top left):
+%   orange bar   x 2cm,  7.25cm x 0.3cm, at the top edge
+%   logo         (2cm, 2cm), 13cm wide
+%   title block  (2cm, 7.15cm), 16cm wide: title 35pt, author 22pt, e-mail 18pt
+%   date         (right - 8cm, 7.15cm), orange 16pt
+%   institution  (right - 8cm, 10cm), 6cm wide: labels 12pt, values 10pt
+\defbeamertemplate*{title page}{UniBG}{%
+  % left block
+  \setbox\unibg@box\vtop{%
+    \hsize=16cm \parindent=0pt \parskip=0pt \raggedright
+    \unibg@para{title}{}{\inserttitle}%
+    % gaps: 1.2em of the larger of the two neighbouring paragraphs
+    \ifx\insertsubtitle\@empty
+      \unibg@para{author}{42pt}{\insertauthor}%
+    \else
+      \unibg@para{subtitle}{42pt}{\insertsubtitle}%
+      \unibg@para{author}{26.4pt}{\insertauthor}%
+    \fi
+    \ifx\insertemail\@empty\else
+      \unibg@para{email}{26.4pt}{\href{mailto:\insertemail}{\underline{\insertemail}}}%
+    \fi
+  }%
+  \unibg@getcap{title}\edef\unibg@captitle{\the\unibg@cap}%
+  \unibg@getcap{date}\edef\unibg@capdate{\the\unibg@cap}%
+  \unibg@getcap{title page label}\edef\unibg@caplabel{\the\unibg@cap}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \usebeamercolor{title page}%
+    \fill[title page.bg] (current page.south west) rectangle (current page.north east);
+    \usebeamercolor{title page bar}%
+    \fill[title page bar.fg] ([xshift=2cm]current page.north west)
+      rectangle ++(7.25cm,-0.3cm);
+    \ifx\unibg@titlelogo\@empty\else
+      \node[anchor=north west, inner sep=0pt]
+        at ([xshift=2cm, yshift=-2cm]current page.north west)
+        {\unibg@includelogo{13cm}{2.52cm}{\unibg@titlelogo}};
+    \fi
+    \node[anchor=base west, inner sep=0pt]
+      at ([xshift=2cm, yshift=-71.5mm-\unibg@captitle]current page.north west)
+      {\box\unibg@box};
+    \ifx\insertdate\@empty\else
+      \node[anchor=base west, inner sep=0pt, text width=6cm, align=left]
+        at ([xshift=-8cm, yshift=-71.5mm-\unibg@capdate]current page.north east)
+        {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate};
+    \fi
+    \node[anchor=base west, inner sep=0pt]
+      at ([xshift=-8cm, yshift=-100mm-\unibg@caplabel]current page.north east)
+      {\vtop{\hsize=6cm \parindent=0pt \parskip=0pt \raggedright
+        \def\unibg@gap{}%
+        \ifx\insertinstitute\@empty\else
+          \unibg@para{title page label}{}{\institutionname}%
+          \unibg@para{institute}{14.4pt}{\insertinstitute}%
+          \def\unibg@gap{14.4pt}%
+        \fi
+        \ifx\insertdepartment\@empty\else
+          \unibg@para{title page label}{\unibg@gap}{\departmentname}%
+          \unibg@para{department}{14.4pt}{\insertdepartment}%
+        \fi}};
+  \end{tikzpicture}%
+}
+
+% \maketitle outside a frame: a plain (no footer) frame on the blue page.
+\def\maketitle{%
+  \ifbeamer@inframe\titlepage\else
+    {\usebeamercolor{title page}%
+     \setbeamercolor{background canvas}{bg=title page.bg}%
+     \frame[plain]{\titlepage}}%
+  \fi}
+
+% ================================================================ section page
+% Typst: light-grey page, section name centred, 35pt bold blue; footer kept.
+\defbeamertemplate*{section page}{UniBG}{%
+  % beamer's [c] frames use 1fill above / 1.5fill below; Typst centres
+  % exactly, so even it out (and drop the \parskip of the paragraph below)
+  \vspace*{0pt plus 0.5fill}\vskip-\parskip
+  \centering
+  {\usebeamerfont{section title}\usebeamercolor[fg]{section title}%
+   \insertsectionhead\par}}
+
+\ifunibg@sectionpages
+  \AtBeginSection{%
+    {\usebeamercolor{section page}%
+     \setbeamercolor{background canvas}{bg=section page.bg}%
+     \begin{frame}[c]\sectionpage\end{frame}}}
+\fi
+
+% ================================================================ text & lists
+% Typst paragraph spacing is 1.2em between paragraphs, i.e. 0.55em on top
+% of the 1.35em line pitch; lists are tight (no space between items).
+\setlength\parskip{0.55em}
+
+\setbeamertemplate{itemize item}{%
+  \tikz[baseline=0pt]\fill (0.13em,0.3em) circle (0.13em);}
+\setbeamertemplate{itemize subitem}{%
+  \tikz[baseline=0pt]\fill (0,0.15em) -- (0.3em,0.31em) -- (0,0.47em) -- cycle;}
+\setbeamertemplate{itemize subsubitem}{\textendash}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertsubenumlabel.}
+\setbeamertemplate{enumerate subsubitem}{\insertsubsubenumlabel.}
+
+\setlength\labelsep{0.5em}
+\def\unibg@setlistmargins#1{%
+  \setlength\leftmargini{#1}\setlength\leftmarginii{#1}%
+  \setlength\leftmarginiii{#1}}
+\unibg@setlistmargins{0.9em}
+\AtBeginEnvironment{itemize}{\unibg@setlistmargins{0.9em}}
+\AtBeginEnvironment{enumerate}{\unibg@setlistmargins{1.5em}}
+
+\def\@listi{\leftmargin\leftmargini
+  \topsep\z@ \partopsep\z@ \parsep\z@ \itemsep\z@}
+\let\@listI\@listi
+\def\@listii{\leftmargin\leftmarginii
+  \topsep\z@ \partopsep\z@ \parsep\z@ \itemsep\z@}
+\def\@listiii{\leftmargin\leftmarginiii
+  \topsep\z@ \partopsep\z@ \parsep\z@ \itemsep\z@}
+
+% ================================================================ blocks
+% Not part of the Typst template: square blocks in the template's palette.
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{caption}[numbered]
+
+\mode<all>
+\endinput
