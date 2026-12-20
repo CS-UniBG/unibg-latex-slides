@@ -3,7 +3,9 @@
 % slide total are positioned/known from the second run on; latexmk -pdf demo
 % does this for you).
 \documentclass[aspectratio=169]{beamer}   % aspectratio=169 for widescreen, 43 for standard screens
-\usetheme{UniBG}                          % options: logo=, font=, lang=, sectionpages=
+% department=digip is the default, but you can choose any department key from beamerUniBGdepartments.def
+% department names are in beamerUniBGdepartments.def, and logos are in logos/<key>/<lang> and logos/<key>/<lang>-blue.
+\usetheme[department=digip, lang=en]{UniBG} % options: department=, lang=, font=, sectionpages=
 
 \usepackage[english]{babel}
 \usepackage{booktabs}
@@ -12,8 +14,8 @@
 \author{Jane Doe}
 \email{jane.doe@unibg.it}
 \date{19 December 2026}
-\institute{University of Bergamo}
-\department{Management, Information and Production Engineering}
+% The institution and department names come from lang= and department=;
+% \institute{...} and \department{...} would override them.
 
 \begin{document}
 
@@ -72,8 +74,8 @@
       \end{enumerate}
       Description
       \begin{description}
-        \item[Typst] the source template
-        \item[Beamer] this theme
+        \item[Beamer] the LaTeX class
+        \item[UniBG] this theme
       \end{description}
     \end{column}
   \end{columns}

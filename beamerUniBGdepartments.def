@@ -1,0 +1,25 @@
+% beamerUniBGdepartments.def -- departments known to the UniBG Beamer theme
+%
+% One line per department:
+%   \unibg@department{<key>}{<English name>}{<Italian name>}
+%
+% <key> is what goes in \usetheme[department=<key>]{UniBG}, and also the
+% name of the department's logo folder, which holds up to four files
+% (PDF, PNG or JPG):
+%   logos/<key>/en.pdf  logos/<key>/en-blue.pdf   English logo
+%   logos/<key>/it.pdf  logos/<key>/it-blue.pdf   Italian logo
+% The plain file (white) goes on the blue title slide, -blue (coloured) in
+% the grey footer. If one language is missing, the other one is used.
+%
+% To add a department: add an entry below (before \endinput -- anything
+% after it is ignored) and a folder in logos/.
+
+\unibg@department{digip}
+  {Management, Information and Production Engineering}
+  {Ingegneria Gestionale, dell'Informazione e della Produzione}
+
+\unibg@department{dse}
+  {Economics}
+  {Scienze Economiche}
+
+\endinput

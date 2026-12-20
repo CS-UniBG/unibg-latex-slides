@@ -1,9 +1,9 @@
 % beamerouterthemeUniBG.sty -- header, footer and frame title of the UniBG theme
 %
-% Geometry (all from the Typst template, 28cm-wide page):
+% Geometry (28cm-wide page):
 %   margins     2cm left/right, 1.5cm top
 %   frame title 27pt bold, cap height starting at the top margin
-%   footer      grey band, 1.5cm high, department logo 6.5cm wide at the
+%   footer      grey band, 1.5cm high, department logo 1.26cm high at the
 %               left, "n/N" slide counter 1cm from the right edge
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerouterthemeUniBG}[2026/12/19 v1.0 UniBG outer theme]
@@ -13,29 +13,86 @@
 \RequirePackage{tikz}
 
 % ---------------------------------------------------------------- logos
-% Department logo set, chosen with the logo=<name> theme option or
-% \departmentlogo{<name>}: the title slide uses <logodir><name> (white
-% version, for the blue background), the footer <logodir><name>-blue
-% (coloured version, for the grey band). \footerlogo{<file>} and
-% \titlelogo{<file>} override a single logo with any file (empty = none).
+% The department (department=<key> theme option, or \departmentlogo{<key>}
+% in the preamble) and the language (lang=en|it) choose the logos:
+%   title slide  <logodir><key>/<lang>       white, for the blue background
+%   footer       <logodir><key>/<lang>-blue  coloured, for the grey band
+% each as .pdf, .png or .jpg. If the file for <lang> is missing, the other
+% language is used (with a warning); if both are missing, the logo is left
+% out (with a warning). \titlelogo{<file>} and \footerlogo{<file>} override
+% a single logo with any file, given without extension (empty = no logo).
+% Logos are resolved once, at \begin{document}.
 \providecommand\unibg@logodir{logos/}
-\providecommand\unibg@logo{digip}
-\newcommand\departmentlogo[1]{\def\unibg@logo{#1}}
-\def\unibg@footerlogo{\unibg@logodir\unibg@logo-blue}
-\newcommand\footerlogo[1]{\def\unibg@footerlogo{#1}}
+\providecommand\unibg@dept{digip}
+\providecommand\unibg@lang{en}
+\providecommand\unibg@otherlang{it}
+\newcommand\departmentlogo[1]{\def\unibg@dept{#1}}
+\newif\ifunibg@titlelogoset
+\newif\ifunibg@footerlogoset
+\newcommand\titlelogo[1]{\def\unibg@titlelogo{#1}\unibg@titlelogosettrue}
+\newcommand\footerlogo[1]{\def\unibg@footerlogo{#1}\unibg@footerlogosettrue}
 
-% \unibg@includelogo{<width>}{<height>}{<file without extension>}: fits the
-% logo inside <width> x <height> keeping its proportions (the DIGIP logo
-% fills the box exactly); tries .pdf, .png, .jpg; a missing logo gives a
-% warning and is left out instead of an error.
+% \unibg@findfile{<file without extension>}: sets \unibg@file to the first
+% of <file>.pdf, .png, .jpg that exists, or to empty.
+\def\unibg@findfile#1{%
+  \edef\unibg@tmpf{#1}%
+  \let\unibg@file\@empty
+  \IfFileExists{\unibg@tmpf.pdf}{\edef\unibg@file{\unibg@tmpf.pdf}}{%
+  \IfFileExists{\unibg@tmpf.png}{\edef\unibg@file{\unibg@tmpf.png}}{%
+  \IfFileExists{\unibg@tmpf.jpg}{\edef\unibg@file{\unibg@tmpf.jpg}}{}}}}
+
+% \unibg@finddeptlogo{<suffix>}: the department logo (suffix empty = white,
+% -blue = coloured) in the current language, else in the other one.
+\def\unibg@finddeptlogo#1{%
+  \unibg@findfile{\unibg@logodir\unibg@dept/\unibg@lang#1}%
+  \ifx\unibg@file\@empty
+    \unibg@findfile{\unibg@logodir\unibg@dept/\unibg@otherlang#1}%
+    \ifx\unibg@file\@empty
+      \PackageWarning{beamerthemeUniBG}{No logo
+        \unibg@logodir\unibg@dept/\unibg@lang#1\MessageBreak
+        or \unibg@logodir\unibg@dept/\unibg@otherlang#1
+        (.pdf/.png/.jpg);\MessageBreak leaving it out}%
+    \else
+      \PackageWarning{beamerthemeUniBG}{No logo
+        \unibg@logodir\unibg@dept/\unibg@lang#1\MessageBreak
+        (.pdf/.png/.jpg); using \unibg@file\space instead}%
+    \fi
+  \fi}
+
+% \unibg@findoverride<macro>: the file set with \titlelogo/\footerlogo.
+\def\unibg@findoverride#1{%
+  \ifx#1\@empty
+    \let\unibg@file\@empty
+  \else
+    \unibg@findfile{#1}%
+    \ifx\unibg@file\@empty
+      \PackageWarning{beamerthemeUniBG}{Logo `#1' not found
+        (.pdf/.png/.jpg); leaving it out}%
+    \fi
+  \fi}
+
+\AtBeginDocument{%
+  \ifunibg@titlelogoset \unibg@findoverride\unibg@titlelogo
+  \else \unibg@finddeptlogo{}\fi
+  \global\let\unibg@titlelogofile\unibg@file
+  \ifunibg@footerlogoset \unibg@findoverride\unibg@footerlogo
+  \else \unibg@finddeptlogo{-blue}\fi
+  \global\let\unibg@footerlogofile\unibg@file}
+
+% \unibg@includelogo{<max width>}{<height>}{<file>}: scales the logo to
+% <height>, so the university mark is the same size for every department
+% (the official logos share one height; only the width varies with the
+% department name). A logo wider than <max width> is shrunk to fit it.
+\newbox\unibg@logobox
 \def\unibg@includelogo#1#2#3{%
-  \edef\unibg@logofile{#3}%
-  \def\unibg@logo@opts{width=#1,height=#2,keepaspectratio}%
-  \IfFileExists{\unibg@logofile.pdf}{\expandafter\includegraphics\expandafter[\unibg@logo@opts]{\unibg@logofile.pdf}}{%
-  \IfFileExists{\unibg@logofile.png}{\expandafter\includegraphics\expandafter[\unibg@logo@opts]{\unibg@logofile.png}}{%
-  \IfFileExists{\unibg@logofile.jpg}{\expandafter\includegraphics\expandafter[\unibg@logo@opts]{\unibg@logofile.jpg}}{%
-    \PackageWarning{beamerthemeUniBG}{Logo `\unibg@logofile' not found
-      (.pdf/.png/.jpg); leaving it out}}}}}
+  \setbox\unibg@logobox\hbox{\includegraphics[height=#2]{#3}}%
+  \ifdim\wd\unibg@logobox>#1\relax
+    \PackageWarning{beamerthemeUniBG}{Logo `#3' is wider than #1 at height
+      #2;\MessageBreak shrinking it to fit}%
+    \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
+  \else
+    \box\unibg@logobox
+  \fi}
 
 \newdimen\unibg@marginx   \unibg@marginx=2cm
 \newdimen\unibg@margintop \unibg@margintop=1.5cm
@@ -44,12 +101,12 @@
 \setbeamersize{text margin left=\unibg@marginx, text margin right=\unibg@marginx}
 \setbeamertemplate{navigation symbols}{}
 
-% Cap height of the current font: Typst puts a text block's top edge at the
-% cap height, so we position first baselines with it.
+% Cap height of the current font: a text block's top edge sits at the cap
+% height, so we position first baselines with it.
 \def\unibg@capheight{\fontcharht\font`H}
 
 % ---------------------------------------------------------------- headline
-% An empty box standing in for Typst's 1.5cm top margin.
+% An empty box standing in for the 1.5cm top margin.
 \defbeamertemplate*{headline}{UniBG}{%
   \vbox to \unibg@margintop{\vfil}}
 
@@ -68,7 +125,7 @@
     \fi
     \vskip-\prevdepth
   \endgroup
-  % Typst: title block, its 1.2em spacing, then v(10pt) before the body. The
+  % Title block, its 1.2em spacing, then v(10pt) before the body. The
   % 0.25em and 0.2cm are what beamer itself adds after the frame title.
   % Measured in the body font (beamer keeps the frame-title font active here).
   \begingroup
@@ -87,9 +144,9 @@
     \pgfsetfillcolor{footline.bg}%
     \pgfpathrectangle{\pgfpointorigin}{\pgfpoint{\paperwidth}{\unibg@footheight}}%
     \pgfusepath{fill}%
-    \ifx\unibg@footerlogo\@empty\else
+    \ifx\unibg@footerlogofile\@empty\else
       \pgftext[left,top,at={\pgfpoint{4mm}{\dimexpr\unibg@footheight-1.4mm}}]{%
-        \unibg@includelogo{6.5cm}{1.26cm}{\unibg@footerlogo}}%
+        \unibg@includelogo{20cm}{1.26cm}{\unibg@footerlogofile}}%
     \fi
     \pgftext[right,base,at={\pgfpoint{\dimexpr\paperwidth-1cm}{6.1mm}}]{%
       \usebeamerfont{page number in head/foot}%

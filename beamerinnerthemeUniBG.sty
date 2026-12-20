@@ -15,31 +15,51 @@
 \providecommand\unibg@capheight{\fontcharht\font`H}
 
 % ================================================================ metadata
-% Extra title-page fields of the Typst template (beyond \title, \author,
+% Extra title-page fields (beyond \title, \author,
 % \date and \institute): \email{...} and \department{...}.
+% Without \department, the department name comes from the table in
+% beamerUniBGdepartments.def, in the language of lang=; \department{}
+% hides it. Likewise, without \institute the institution is the
+% university's name in the language of lang= (\unibg@institutionvalue,
+% set by the main theme); \institute{} hides it.
 \def\insertemail{}
 \def\insertdepartment{}
+\newif\ifunibg@departmentset
 \newcommand\email[1]{\def\insertemail{#1}}
-\newcommand\department[1]{\def\insertdepartment{#1}}
+\newcommand\department[1]{\def\insertdepartment{#1}\unibg@departmentsettrue}
+\providecommand\unibg@dept{digip}
+\providecommand\unibg@lang{en}
+\providecommand\unibg@institutionvalue{University of Bergamo}
+% Note when the user calls beamer's \institute, so the default is only
+% used when it was never called.
+\newif\ifunibg@instituteset
+\let\unibg@origInstitute\institute
+\def\institute{\unibg@institutesettrue\unibg@origInstitute}
+\AtBeginDocument{%
+  \ifunibg@departmentset\else
+    \ifcsname unibg@dept@\unibg@dept @\unibg@lang\endcsname
+      \expandafter\let\expandafter\insertdepartment
+        \csname unibg@dept@\unibg@dept @\unibg@lang\endcsname
+    \fi
+  \fi
+  \ifunibg@instituteset\else
+    \expandafter\unibg@origInstitute\expandafter{\unibg@institutionvalue}%
+  \fi}
 
 % Labels on the title page (set by the lang= option of the main theme).
 \providecommand\institutionname{Institution}
 \providecommand\departmentname{Department}
 
-% Logo on the title page: the white version of the department logo set
-% (see the outer theme); change with \titlelogo{<file>} (empty = none).
-\providecommand\unibg@logo{digip}
-\def\unibg@titlelogo{\unibg@logodir\unibg@logo}
-\newcommand\titlelogo[1]{\def\unibg@titlelogo{#1}}
+% The title-page logo (\unibg@titlelogofile) is chosen in the outer theme.
 
 % ================================================================ helpers
-% Typst helpers from the template.
+% Text helpers.
 \newcommand\mail[1]{\href{mailto:#1}{\textcolor{unibgteal}{\underline{#1}}}}
 \newcommand\weblink[2]{\href{#1}{\textcolor{unibglightblue}{\underline{#2}}}}
 \newcommand\coloredtext[2]{\textcolor{#1}{#2}}
 
 % \unibg@para{<beamer font/colour>}{<gap>}{<text>}
-% One paragraph laid out the way Typst does it: <gap> is the distance from
+% One paragraph with its first line placed by cap height: <gap> is the distance from
 % the previous baseline to this paragraph's cap height (empty = first
 % paragraph of the box), lines are 1.35em apart.
 \def\unibg@para#1#2#3{%
@@ -60,9 +80,9 @@
 \newbox\unibg@box
 
 % ================================================================ title page
-% Positions are those of the Typst title slide (page origin top left):
+% Positions on the title slide (page origin top left):
 %   orange bar   x 2cm,  7.25cm x 0.3cm, at the top edge
-%   logo         (2cm, 2cm), 13cm wide
+%   logo         (2cm, 2cm), 2.52cm high (at most 24cm wide)
 %   title block  (2cm, 7.15cm), 16cm wide: title 35pt, author 22pt, e-mail 18pt
 %   date         (right - 8cm, 7.15cm), orange 16pt
 %   institution  (right - 8cm, 10cm), 6cm wide: labels 12pt, values 10pt
@@ -91,10 +111,10 @@
     \usebeamercolor{title page bar}%
     \fill[title page bar.fg] ([xshift=2cm]current page.north west)
       rectangle ++(7.25cm,-0.3cm);
-    \ifx\unibg@titlelogo\@empty\else
+    \ifx\unibg@titlelogofile\@empty\else
       \node[anchor=north west, inner sep=0pt]
         at ([xshift=2cm, yshift=-2cm]current page.north west)
-        {\unibg@includelogo{13cm}{2.52cm}{\unibg@titlelogo}};
+        {\unibg@includelogo{24cm}{2.52cm}{\unibg@titlelogofile}};
     \fi
     \node[anchor=base west, inner sep=0pt]
       at ([xshift=2cm, yshift=-71.5mm-\unibg@captitle]current page.north west)
@@ -129,10 +149,10 @@
   \fi}
 
 % ================================================================ section page
-% Typst: light-grey page, section name centred, 35pt bold blue; footer kept.
+% Light-grey page, section name centred, 35pt bold blue; footer kept.
 \defbeamertemplate*{section page}{UniBG}{%
-  % beamer's [c] frames use 1fill above / 1.5fill below; Typst centres
-  % exactly, so even it out (and drop the \parskip of the paragraph below)
+  % beamer's [c] frames use 1fill above / 1.5fill below; centre
+  % exactly by evening it out (and drop the \parskip of the paragraph below)
   \vspace*{0pt plus 0.5fill}\vskip-\parskip
   \centering
   {\usebeamerfont{section title}\usebeamercolor[fg]{section title}%
@@ -146,7 +166,7 @@
 \fi
 
 % ================================================================ text & lists
-% Typst paragraph spacing is 1.2em between paragraphs, i.e. 0.55em on top
+% Paragraph spacing is 1.2em between paragraphs, i.e. 0.55em on top
 % of the 1.35em line pitch; lists are tight (no space between items).
 \setlength\parskip{0.55em}
 
@@ -176,7 +196,7 @@
   \topsep\z@ \partopsep\z@ \parsep\z@ \itemsep\z@}
 
 % ================================================================ blocks
-% Not part of the Typst template: square blocks in the template's palette.
+% Square blocks in the theme's palette.
 \setbeamertemplate{blocks}[default]
 \setbeamertemplate{caption}[numbered]
 

@@ -1,13 +1,13 @@
 % beamerfontthemeUniBG.sty -- fonts of the UniBG Beamer theme
 %
-% The Typst template uses Rubik, which has no pdfLaTeX package. The closest
+% The UniBG design uses Rubik, which has no pdfLaTeX package. The closest
 % packaged sans-serif is Inter (similar proportions, x-height and weight), so
 % it is the default. Alternatives: font=roboto|opensans|sourcesans|fira|
 % helvet|none ("none" leaves the font alone, e.g. for XeLaTeX/LuaLaTeX with
 % fontspec and the real Rubik: \usetheme[font=none]{UniBG} \setsansfont{Rubik}).
 %
-% Sizes follow the Typst template on its 28cm-wide page: body 16pt, frame
-% title 27pt, title 35pt, ... Line pitch is 1.35em, as in the Typst output.
+% Sizes are for the 28cm-wide page: body 16pt, frame title 27pt, title 35pt,
+% ... Line pitch is 1.35em.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerfontthemeUniBG}[2026/12/19 v1.0 UniBG font theme]
 
@@ -37,7 +37,7 @@
   \RequirePackage[scaled=0.92]{helvet}\fi
 
 % ---------------------------------------------------------------- sizes
-% Typst: leading 0.65em between lines, i.e. a baseline pitch of ~1.35em.
+% Leading of 0.65em between lines, i.e. a baseline pitch of ~1.35em.
 \def\unibg@size#1{\fontsize{#1}{\fpeval{round(1.35*#1,2)}}\selectfont}
 \renewcommand\tiny        {\unibg@size{8}}
 \renewcommand\scriptsize  {\unibg@size{10}}

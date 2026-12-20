@@ -1,22 +1,23 @@
 % beamerthemeUniBG.sty -- Beamer theme for the University of Bergamo (UniBG)
 %
-% Converted from the UniBG Typst/Touying template (digip.typ).
-%
 % Usage:   \documentclass[aspectratio=43]{beamer}   % or aspectratio=169
 %          \usetheme[<options>]{UniBG}
 %
 % Options:
 %   font=inter|roboto|opensans|sourcesans|fira|helvet|none   (default inter)
-%   lang=en|it            labels on the title page            (default en)
+%   lang=en|it            language of the title-page labels,
+%                         institution and department names
+%                         and logo                            (default en)
 %   sectionpages=true|false  automatic section slides         (default true)
-%   logo=<name>           department logo set                 (default digip)
-%                         title slide: <logodir><name>       (white version)
-%                         footer:      <logodir><name>-blue  (coloured version)
-%   logodir=<path/>       folder with the logo PDFs           (default logos/)
+%   department=<key>      department (see beamerUniBGdepartments.def)
+%                         title slide: <logodir><key>/<lang>       (white)
+%                         footer:      <logodir><key>/<lang>-blue  (coloured)
+%                         logo=<key> is an alias              (default digip)
+%   logodir=<path/>       folder with the logo folders        (default logos/)
 %
-% Page size: like the Typst template, slides are 28cm wide (28 x 21cm for
-% 4:3, 28 x 15.75cm for 16:9; other beamer aspect ratios keep 28cm width),
-% so every size and position of the Typst source is used unchanged.
+% Page size: slides are 28cm wide (28 x 21cm for 4:3, 28 x 15.75cm for
+% 16:9; other beamer aspect ratios keep 28cm width); all sizes and
+% positions in the theme are given for this page.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerthemeUniBG}[2026/12/19 v1.0 UniBG Beamer theme]
 
@@ -24,8 +25,9 @@
 \def\unibg@lang{en}
 \def\unibg@sectionpages{true}
 \def\unibg@logodir{logos/}
-\def\unibg@logo{digip}
-\DeclareOptionBeamer{logo}{\def\unibg@logo{#1}}
+\def\unibg@dept{digip}
+\DeclareOptionBeamer{department}{\def\unibg@dept{#1}}
+\DeclareOptionBeamer{logo}{\def\unibg@dept{#1}}% old name, kept as an alias
 \DeclareOptionBeamer{font}{\def\unibg@font{#1}}
 \DeclareOptionBeamer{lang}{\def\unibg@lang{#1}}
 \DeclareOptionBeamer{sectionpages}[true]{\def\unibg@sectionpages{#1}}
@@ -35,7 +37,7 @@
 \mode<presentation>
 
 % ---------------------------------------------------------------- page size
-% Typst "presentation-4-3" is 28 x 21cm, "presentation-16-9" 28 x 15.75cm.
+% 4:3 is 28 x 21cm, 16:9 is 28 x 15.75cm.
 \newdimen\unibg@paperheight
 \ifnum\insertaspectratio=43
   \unibg@paperheight=21cm
@@ -49,19 +51,56 @@
 \geometry{papersize={28cm,\unibg@paperheight},
   hmargin=1cm, vmargin=0cm, head=0.5cm, headsep=0pt, foot=0.5cm}
 
-% Typst content is top-aligned: make [t] the default frame alignment
+% Content is top-aligned: make [t] the default frame alignment
 % (individual frames can still use [c]).
 \beamer@centeredfalse
 
-% ---------------------------------------------------------------- labels
+% ---------------------------------------------------------------- language
+% Only en and it exist; anything else falls back to en. \unibg@otherlang is
+% the fallback language for logos.
 \def\unibg@tmp{it}
 \ifx\unibg@lang\unibg@tmp
+  \def\unibg@otherlang{en}
+  \def\unibg@institutionvalue{Universit\`a degli Studi di Bergamo}
   \def\institutionname{Istituzione}
-  \def\departmentname{Dipartimento}
+  \def\departmentname{Dipartimento di}
 \else
+  \def\unibg@tmp{en}
+  \ifx\unibg@lang\unibg@tmp\else
+    \PackageWarning{beamerthemeUniBG}{Unknown lang=\unibg@lang; using en}%
+    \def\unibg@lang{en}%
+  \fi
+  \def\unibg@otherlang{it}
+  \def\unibg@institutionvalue{University of Bergamo}
   \def\institutionname{Institution}
-  \def\departmentname{Department}
+  \def\departmentname{Department of}
 \fi
+
+% ---------------------------------------------------------------- departments
+% \unibg@department{<key>}{<English name>}{<Italian name>}, used by the
+% table in beamerUniBGdepartments.def. \unibg@departments lists the keys.
+\def\unibg@departments{}
+\def\unibg@department#1#2#3{%
+  \expandafter\def\csname unibg@dept@#1@en\endcsname{#2}%
+  \expandafter\def\csname unibg@dept@#1@it\endcsname{#3}%
+  \ifx\unibg@departments\@empty
+    \def\unibg@departments{#1}%
+  \else
+    \expandafter\def\expandafter\unibg@departments\expandafter{%
+      \unibg@departments, #1}%
+  \fi}
+\InputIfFileExists{beamerUniBGdepartments.def}{}{%
+  \PackageError{beamerthemeUniBG}{beamerUniBGdepartments.def not found}%
+    {It must sit next to beamerthemeUniBG.sty.}}
+
+% Checked at \begin{document}, since \departmentlogo{<key>} in the preamble
+% can still change the department.
+\AtBeginDocument{%
+  \ifcsname unibg@dept@\unibg@dept @en\endcsname\else
+    \PackageError{beamerthemeUniBG}{Unknown department `\unibg@dept'.%
+      \MessageBreak Known departments: \unibg@departments}%
+      {Add new departments to beamerUniBGdepartments.def.}%
+  \fi}
 
 % ---------------------------------------------------------------- parts
 \usecolortheme{UniBG}
