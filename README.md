@@ -156,7 +156,6 @@ university.
 - The design is converted from a UniBG slide template written in
   [Typst](https://typst.app/) with the [Touying](https://touying-typ.github.io/)
   package (`digip.typ`). Thanks to the authors of Touying and [Michele Beretta](https://github.com/micheleberetta98).
-- [Inter](https://ctan.org/pkg/inter) by Rasmus Andersson provides the default font.
 - Built on [Beamer](https://ctan.org/pkg/beamer) and
   [TikZ/PGF](https://ctan.org/pkg/pgf).
 
