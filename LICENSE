@@ -1,0 +1,24 @@
+UniBG Beamer theme
+Copyright (C) 2026 Subhankar Roy and contributors
+
+This work may be distributed and/or modified under the
+conditions of the LaTeX Project Public License, either version 1.3c
+of this license or (at your option) any later version.
+The latest version of this license is in
+  https://www.latex-project.org/lppl.txt
+and version 1.3c or later is part of all distributions of LaTeX
+version 2008 or later.
+
+This work has the LPPL maintenance status `maintained'.
+
+The Current Maintainer of this work is Subhankar Roy.
+
+This work consists of the files beamerthemeUniBG.sty,
+beamercolorthemeUniBG.sty, beamerfontthemeUniBG.sty,
+beamerouterthemeUniBG.sty, beamerinnerthemeUniBG.sty,
+beamerUniBGdepartments.def and demo.tex.
+
+The University of Bergamo name, logos and visual identity (the
+contents of the logos/ and assets/ folders) are not part of this
+work and are not licensed under the LPPL. They remain the property
+of the University of Bergamo.

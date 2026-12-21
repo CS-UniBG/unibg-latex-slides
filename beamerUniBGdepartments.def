@@ -22,4 +22,28 @@
   {Economics}
   {Scienze Economiche}
 
+\unibg@department{dgiu}
+  {Law}
+  {Giurisprudenza}
+
+\unibg@department{disa}
+  {Engineering and Applied Sciences}
+  {Ingegneria e Scienze Applicate}
+
+\unibg@department{dlfc}
+  {Letters, Philosophy, Communication}
+  {Lettere, Filosofia, Comunicazione}
+
+\unibg@department{dllcs}
+  {Foreign Languages, Literatures and Cultures}
+  {Lingue, Letterature e Culture Straniere}
+
+\unibg@department{dipsa}
+  {Management}
+  {Scienze Aziendali}
+
+\unibg@department{dsus}
+  {Human and Social Sciences}
+  {Scienze Umane e Sociali}
+
 \endinput
